@@ -18,6 +18,16 @@ Cada programa en C++ debe contener una función global llamada **main()**.
 **bool:** Define una variable booleana (True/false).
 **char:** Caractér (*'a', 'z', '9'*).
 **double:** Numero con punto flotante de precisión doble (3.14, 299793.0).
+Normalmente se guardan con 14 o más dígitos de precisión.
+
+| **Tipo**          | **Memoria usada** |       **Tamaño del  rango**      | **Precisión** |
+|-------------------|:-----------------:|:--------------------------------:|:-------------:|
+| Short (int short) | 2 bytes           | -32,768 a 32,767                 | -             |
+| int               | 4 bytes           | - 2,147,483,647 a 2,147,483,647  | -             |
+| long (long int)   | 4 bytes           |                                  |               |
+| float             | 4 bytes           | 10e-38 a 10 e308                 | 7 dígitos     |
+| double            | 8 bytes           | 10e-308 a 10e308                 | 15 dígitos    |
+| long double       | 10 bytes          |                                  | 19 dígitos    |
 
 Cada tipo fundamental de dato corresponde a las facilidades del hardware ytiene un tamaño fijo que determina el rango de los valores que puede almacenar en el:
 *Imagen*
