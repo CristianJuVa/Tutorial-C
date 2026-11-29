@@ -1,4 +1,4 @@
-# Baisco
+ Baisco
 
 C++ es un lenguaje compilado. Por lo que para que un programa funcione su texto debe ser procesado por un compilador que genera un **archivo objeto**. Un programa de C++ consiste de muchos archivos fuente (**source files**).
 *Imagen*
@@ -49,3 +49,30 @@ auto d = 1.2;
 
 
 ## Constantes pp42
+
+## Vectores
+Se puede decir que es como un arreglo que puede crecer y encojer 
+en longitud mientras el programa esta corriendo. 
+Un arrglo no cambia su longitud.
+
+* Tienen una base del tipo de dato.
+* Almacenan una colección de valores del mismo tipo de dato.
+* Los elementos de un vector se indexan en 0: v[0]... v[n].
+* Se usa v[i] para cambiar el valor del elemento *ith*. Sin embargo, no se puede inicializar el elemento *ith* usando v[i]. Solo 
+se puede cambiar un elemento al que se le ha dado un valor antes.
+* Para añadir un nuevo elemento al vector se *the member function **push_back***
+* Se añaden elementos en la siguiente posición disponible (*push_back*).
+
+**vetor**<*int*> *Nombre_vector = {element[0], ..., element[n]}*;
+
+* Size of the vector: *vector.size()*
+
+Ejemplo:
+
+* vector<int> v(10); : Inicializa los primeros 10 elementos en 0
+* v.size(): Devuelve 10.
+* Podemos darle valor al elemento *ith* usando **v[i]**, para valores de 0 a 9: 
+* * for(unsigned int i = 0; i < v.size; i++){
+    v[i] = i;
+}
+
