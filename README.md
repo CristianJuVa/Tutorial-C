@@ -76,3 +76,30 @@ Ejemplo:
     v[i] = i;
 }
 
+
+## POINTERS
+
+Un **pointer** es la dirección en memoria de la variable.
+La memoria de la computadora esta dividida en locaciones de memoria (bytes). La dirección "pointing" a la variable. La dirección "points" a la variable porque identifica la variable diciendo donde esta la variable en lugar de dar el nombre de la variable.
+Una variable que guarda un pointer debe declararse como de tipo pointer.
+E.g: 
+
+* double *p;
+
+p es una variable de tipo pointer que puede almacenar un pointerque apunta a una variable de tipo doble.
+
+* Se usa el **operador referencia** (*&*) para determinar la dirección de una variable. Y puedes asignar la dirección de esa variable a un pointer. 
+
+E.g.: La vairable p1 es igual al pointer que puntea a la variable v1.
+
+* p1 = &v1;
+
+Un pointer es una dirección y una dirección es un entero. Pero un pointer no es un entero. C++ te insiste a usar un pointer como una dirección pero no como un número.
+
+double *p, v;
+p = &v: El valor de p puntea a la variable v.
+
+* Puedes asignar el valor de una variable pointer a otra variable pointer. Esto copia la dirección de un pointer a la otra variable pointer.
+
+* *p: Estamos diciendo que queremos la variable que el pointer esta punteando: *p1 = &v1. La dirección del pointer p1 almacena el valor guardado en la dirección de la variable v1.
+
