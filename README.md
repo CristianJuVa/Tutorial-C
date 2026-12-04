@@ -1,4 +1,4 @@
- Baisco
+ aisco
 
 C++ es un lenguaje compilado. Por lo que para que un programa funcione su texto debe ser procesado por un compilador que genera un **archivo objeto**. Un programa de C++ consiste de muchos archivos fuente (**source files**).
 *Imagen*
@@ -103,3 +103,37 @@ p = &v: El valor de p puntea a la variable v.
 
 * *p: Estamos diciendo que queremos la variable que el pointer esta punteando: *p1 = &v1. La dirección del pointer p1 almacena el valor guardado en la dirección de la variable v1.
 
+# Estructuras 
+Son un tipo simplificado de una **clase**. Es una colección de valores. En su interior almacena valores más pequeños que se llaman valores miembros.
+Un objeto es una variable que tiene funciones miembro y una clase es un tipo de dato cuyas variables son objetos.
+Las clases son un tipo de dato que describe 2 cosas:
+1. El tipo de valores que puede almacenar 
+2. Cuales son sus funciones miembro
+
+Algunas veces es útil tener una colección de diferente tipo de 
+datos y tratar la colección como un solo elemento.
+P. ej. Un certificado de banco tiene 3 piezas de datos asociadas: 
+1. El balance de la cuenta (*double*)
+2. La tasa de interes (*double*)
+3. El número de meses (*int*)
+
+struc CDAccount{
+    double balance;
+    double interestRate;
+    int meses;
+};
+Una vez que la estructura se ha definido se puede usar como cualquiera de los tipos de datos: *int, double, char*:
+
+CDAccount myAccount, yourAccount;
+
+Esta es una colección de 3 valores miembros: 2 double 1 int.
+Las variables más pequeñas se llaman **variables miembro** 
+Las variables miembro son especificadas dando: 
+
+**Nombre de la variable estructura.variableMiembro:**
+
+myaccount.balance
+myaccount.interestRate = 4.7;
+myaccount.balance = myaccountbalance + interest;
+
+PP:580
