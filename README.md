@@ -136,4 +136,7 @@ myaccount.balance
 myaccount.interestRate = 4.7;
 myaccount.balance = myaccountbalance + interest;
 
+Un ejemplo de una estructura: 
+
 ![Ejemplo de una estructura](/images/structure_example.PNG)
+
