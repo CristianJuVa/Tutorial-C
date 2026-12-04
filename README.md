@@ -1,4 +1,4 @@
- aisco
+ Básico
 
 C++ es un lenguaje compilado. Por lo que para que un programa funcione su texto debe ser procesado por un compilador que genera un **archivo objeto**. Un programa de C++ consiste de muchos archivos fuente (**source files**).
 *Imagen*
@@ -136,4 +136,4 @@ myaccount.balance
 myaccount.interestRate = 4.7;
 myaccount.balance = myaccountbalance + interest;
 
-PP:580
+![Ejemplo de una estructura](/images/structure_example.PNG)
