@@ -138,5 +138,33 @@ myaccount.balance = myaccountbalance + interest;
 
 Un ejemplo de una estructura: 
 
-![Ejemplo de una estructura](/images/structure_example.PNG)
+![Ejemplo de una estructura](/images/structure_example.png)
 
+
+# CLASES
+
+Una **clase** es un tipo de dato cuyas variables sin objetos.
+Un objeto es una variable que tiene funciones miembro asi como la habilidad de sostener valores de datos.
+Una clase es un tipo de dato que describe que tipo de datos sus variables 
+almacenan y pueden tener y también cuales son sus funciones miembro.
+
+Una estructura se vuelve clase cuando se añaden funciones miembro.
+Los objetos de una clase tipo se definen de la misma forma que las variables de los tipos predefinidos.
+```
+class DayOfYear{
+public:
+    void output( );
+    int month;
+    int day;
+};
+
+int main(){
+    
+    return 0;
+}
+
+void DayOfYear::output( ){
+    cout << "month = " << month
+         << ", day = " << day << endl;
+}
+```
