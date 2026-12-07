@@ -159,7 +159,10 @@ public:
 };
 
 int main(){
+    DayOfYear today, birthday;
     
+    today.output();
+
     return 0;
 }
 
@@ -168,3 +171,22 @@ void DayOfYear::output( ){
          << ", day = " << day << endl;
 }
 ```
+
+En el programa se declaran dos objetos de tipo **DayOfYear**: 
+    DayOfYear today, birthday;
+La función miembro es llamada con el objeto today: 
+    today.output();
+
+Cuando se define una función miembro, la definición de la función debe 
+incluir el nombre de la clase porque pueden haber 2 o más clases que tengan 
+*funciones miembro con el mismo nombre*.
+
+```
+void DayOfYear::output()
+```
+El operador **::** se llama **scope resolution operator** y tiene un propósito similar al operador **dot** **.**.   
+Se usa con el nombre de la clase mientas que el operador dot se usa con objetos.
+
+Definición de una Member Function
+
+![Definición de una función miembro](/images/class_definition.png)
