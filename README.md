@@ -187,3 +187,6 @@ void DayOfYear::output()
 El operador **::** se llama **scope resolution operator** y tiene un propósito similar al operador **dot** **.**.   
 Se usa con el nombre de la clase mientas que el operador dot se usa con objetos.
 
+Definición de una Member Function
+
+![Definición de una función miembro](/images/class_definition.png)
