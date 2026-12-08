@@ -190,3 +190,20 @@ Se usa con el nombre de la clase mientas que el operador dot se usa con objetos.
 Definición de una Member Function
 
 ![Definición de una función miembro](/images/class_definition.png)
+
+# Funciones que regresan un valor
+
+## TOP-DOWN DESIGN
+
+Usando este método diseñas un programa al separar la tarea del programa 
+en subtareas y resolviendo cada subtarea (mediante un sub-algoritmo).
+En otros programas estas subpartes se llaman *subprograms, prodecimientos o métodos. En C++ se llaman **funciones**.
+
+### Función Call
+Una llamada de una función es una expresión que consiste del nombre de 
+la función seguida por los argumentos (separados por comas) dentro de parentesis.
+
+### Programando definición de funciones
+
+
+
