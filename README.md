@@ -206,4 +206,37 @@ la función seguida por los argumentos (separados por comas) dentro de parentesi
 ### Programando definición de funciones
 
 
+Puedes definir tus funciones en el mismo archivo que main o en uno 
+diferente. Las funciones se dan en 2 partes. 
+1. Function declaration (function prototype): describe como es llamada la función.
+2. Function definition: describe como la función opera el valor que devuelve. Es el código de un código pequeño. 
+El **return statement** consiste de la palabra clave *return* seguida por una expresión
+
+```
+double totalCost(int numberPar, double pricePar); // Declaración de una función
+// Función que regresa la cuenta total incluido el IVA
+
+int main(){
+    double price, bill;
+    int number;
+
+    bill = totalCost(number, price); // function call
+    return 0;
+}
+
+//function definición
+double totalCost(int numberPar, double pricePar){
+    const double TAX_RATE = 0.05; 
+    double subtotal;
+
+    subtotal = pricePar * numberPar;
+
+    return (subtotal + subtotal * TAX_RATE);
+}
+
+```
+
+## Procedural Abstraction
+## Scope and local variables
+
 
