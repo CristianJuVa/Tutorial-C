@@ -237,6 +237,35 @@ double totalCost(int numberPar, double pricePar){
 ```
 
 ## Procedural Abstraction
+Escribir y usar funciones como si fueran cajas negras es un proceso llamado **procedural 
+abstraction**. En C++ se le llama *functional abstraction*. 
+Si usas el principio de Procedural Abstraccion significa que el programador que use 
+la función no requiere ver el cuerpo de la definición de la función para saber como funciona. Basta con la declaración y los comentarios que la acompañan para usar la función. 
+1. El **comentario**: debe decirle al programador que use la función todas las condiciones 
+necesarias por los argumentos y el varlor que regresa la función cuando se le llama.
+
+**Declaración de la función**
+```
+double totalCost(int number, double price);
+//Computes the total cost, including 5 percent sales tax,
+//on number items at a cost of price each.
+
+```
+**Definición de la función**
+```
+double totalCost(int number, double price){
+    const double TAX_RATE = 0.05; //5 percent sales tax
+    double subtotal;
+    subtotal = price * number;
+    return (subtotal + subtotal * TAX_RATE);
+}
+
+```
+#### Haicendo el cuerpo de un loop una llamada de función
+Siempre que tengas un loop anidado dentro de otro loop, convierte el loop body en una 
+llamada de función. Con esto separas el diseño del loop del cuerpo del resto del programa.
+ [texto](/codes/class_simple.cpp)
+
 ## Scope and local variables
 
 
