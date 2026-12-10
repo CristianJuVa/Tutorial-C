@@ -264,8 +264,48 @@ double totalCost(int number, double price){
 #### Haicendo el cuerpo de un loop una llamada de función
 Siempre que tengas un loop anidado dentro de otro loop, convierte el loop body en una 
 llamada de función. Con esto separas el diseño del loop del cuerpo del resto del programa.
- [texto](/codes/class_simple.cpp)
+ [Ejemplo de un código con un loop que tiene una llamada a una función](/codes/class_simple.cpp)
 
 ## Scope and local variables
 
+## I/O Streams as 
 
+I/O se refiere a tomar datos desde el teclado o de un archivo y enviarlos a la pantalla o a un archivo.
+
+**Stream** es un flujo de caracteres (o de otro tipo de datos). Si el flujo va hacia el programa se llama *input stream* si el flujo va hacia afuera *output stream*.
+
+Cuando el programa envia la salida a un archivo se dice *escribiendo* al archivo, cuando el programa toma la entrada del archivo se dice *leyendo* del archivo.
+
+Un **stream** es una variable especial que debe ser declarada.
+* Input-file stream: se llama ifstream.
+* Output-file stream: se llama ofstream.
+
+ifstream inStream;
+ofStream outStream; // Declaración de una variable stream.
+
+* Opening a file: ifstream inStream.open("infile.dat");
+Se usa el nombre de la variable stream para referirnos al archivo.
+
+ [Revisar este código de ejemplo de escritura de archivos](/codes/InputOutput.cpp)
+
+# Introducción a Clases y **Objetos**
+
+Un **objeto** es una variable que tiene funciones y datos asociados a él. 
+
+insStream.open("file.dat"): El objeto inStream tiene la función open asociada para abrir el archivo. 
+Una función que es asociada con un objeto se llama **función miembro**. Entonces *open* es una función miembro del objeto inStream
+
+Un *tipo* de dato cuyas variables son objetos, como *ifstream* y *ofstream* se llama **clase**. Las funciones miembro del objeto son determinadas por la clase (por el tipo) y estas funciones se llaman *member functions of the class*. Por ejemlpo, la class ifstream tiene una *función miembro llamada open*
+
+* Para llamar una función miembro se escribe el nombre del objeto **.** y el nombre de la función:
+
+* inStream.open();
+**Syntax para llamar una función miembro**
+
+![Ejemplo de llamada de una función de un objeto](/images/funcion_miembro.png)
+
+**Objeto**: Es una variable que tiene funciones asociadas y estas funciones se llaman **funciones miembro**.
+**Clase:** Es un tipo cuya variables son objetos.
+
+## Programming Tip
+Revisar si un archivo abrió exitosamente
