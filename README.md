@@ -287,6 +287,17 @@ Variables que se definen en el *main* son *locales a la parte main del programa.
 
  [Ejemplo de un código con variables locales en main y en la función definición](/codes/localVariables.cpp)
 
+ ## Constantes Globales y Variables Globales
+* Se puden añadir valores constantes usando el modificador **const**:
+
+```
+const double PI = 3.14159;
+const double TAX_RATE = 0.05; //5 percent sales tax
+```
+* **Constantes globales** se declaran al inicio del programa para que todas las funciones fuera de main accdean a la constante.
+
+ [Ejemplo de un código con constantes globales](/codes/areaCircle.cpp)
+
 ## I/O Streams as 
 
 I/O se refiere a tomar datos desde el teclado o de un archivo y enviarlos a la pantalla o a un archivo.
