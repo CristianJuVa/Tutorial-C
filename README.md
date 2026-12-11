@@ -283,6 +283,7 @@ double estTotal(){
 
 Variables que se declaran en la definición de la función se dice que son locales a esa función. 
 Variables que se definen en el *main* son *locales a la parte main del programa.*
+* Ejemplo de programa que explica esto: 
 
  [Ejemplo de un código con variables locales en main y en la función definición](/codes/localVariables.cpp)
 
