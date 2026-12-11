@@ -307,5 +307,16 @@ Un *tipo* de dato cuyas variables son objetos, como *ifstream* y *ofstream* se l
 **Objeto**: Es una variable que tiene funciones asociadas y estas funciones se llaman **funciones miembro**.
 **Clase:** Es un tipo cuya variables son objetos.
 
-## Programming Tip
-Revisar si un archivo abrió exitosamente
+* La función *fail* permite hacer una prueba para saber si se abrió o no el archivo. 
+**insStream.fail()**: Que es una expresión booleana que retorna un True (de falló).
+
+```
+inStream.open("datos.dat");
+
+if(inStream.fail()){
+    cout << "Input filed opening failed.\n";
+    exit(1);     <---------- Para terminar el programa
+}
+
+```
+## Tools for Stream I/O
