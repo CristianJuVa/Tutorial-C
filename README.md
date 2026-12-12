@@ -268,6 +268,36 @@ llamada de función. Con esto separas el diseño del loop del cuerpo del resto d
 
 ## Scope and local variables
 
+Las variables que *pertenecen a* la función se llaman **variables locales**. Si declaras una variable en la definición de una función y declaras otra variable con el mismo nombre en main del programa (o en el cuerpo de otra definición de función), estas dos variables son dos variables diferentes a pesar del mismo nombre.  
+
+```
+int main(){
+    double averagePea; <-------- Esta variable averagePea es local a main
+    return 0;
+}
+
+double estTotal(){
+    double averagePea; <------- averagePea es una variable local a la f                            unción estTota estTotal
+}
+```
+
+Variables que se declaran en la definición de la función se dice que son locales a esa función. 
+Variables que se definen en el *main* son *locales a la parte main del programa.*
+* Ejemplo de programa que explica esto: 
+
+ [Ejemplo de un código con variables locales en main y en la función definición](/codes/localVariables.cpp)
+
+ ## Constantes Globales y Variables Globales
+* Se puden añadir valores constantes usando el modificador **const**:
+
+```
+const double PI = 3.14159;
+const double TAX_RATE = 0.05; //5 percent sales tax
+```
+* **Constantes globales** se declaran al inicio del programa para que todas las funciones fuera de main accdean a la constante.
+
+ [Ejemplo de un código con constantes globales](/codes/areaCircle.cpp)
+
 ## I/O Streams as 
 
 I/O se refiere a tomar datos desde el teclado o de un archivo y enviarlos a la pantalla o a un archivo.
