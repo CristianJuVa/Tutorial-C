@@ -50,146 +50,7 @@ auto d = 1.2;
 
 ## Constantes pp42
 
-## Vectores
-Se puede decir que es como un arreglo que puede crecer y encojer 
-en longitud mientras el programa esta corriendo. 
-Un arrglo no cambia su longitud.
 
-* Tienen una base del tipo de dato.
-* Almacenan una colección de valores del mismo tipo de dato.
-* Los elementos de un vector se indexan en 0: v[0]... v[n].
-* Se usa v[i] para cambiar el valor del elemento *ith*. Sin embargo, no se puede inicializar el elemento *ith* usando v[i]. Solo 
-se puede cambiar un elemento al que se le ha dado un valor antes.
-* Para añadir un nuevo elemento al vector se *the member function **push_back***
-* Se añaden elementos en la siguiente posición disponible (*push_back*).
-
-**vetor**<*int*> *Nombre_vector = {element[0], ..., element[n]}*;
-
-* Size of the vector: *vector.size()*
-
-Ejemplo:
-
-* vector<int> v(10); : Inicializa los primeros 10 elementos en 0
-* v.size(): Devuelve 10.
-* Podemos darle valor al elemento *ith* usando **v[i]**, para valores de 0 a 9: 
-* * for(unsigned int i = 0; i < v.size; i++){
-    v[i] = i;
-}
-
-
-## POINTERS
-
-Un **pointer** es la dirección en memoria de la variable.
-La memoria de la computadora esta dividida en locaciones de memoria (bytes). La dirección "pointing" a la variable. La dirección "points" a la variable porque identifica la variable diciendo donde esta la variable en lugar de dar el nombre de la variable.
-Una variable que guarda un pointer debe declararse como de tipo pointer.
-E.g: 
-
-* double *p;
-
-p es una variable de tipo pointer que puede almacenar un pointerque apunta a una variable de tipo doble.
-
-* Se usa el **operador referencia** (*&*) para determinar la dirección de una variable. Y puedes asignar la dirección de esa variable a un pointer. 
-
-E.g.: La vairable p1 es igual al pointer que puntea a la variable v1.
-
-* p1 = &v1;
-
-Un pointer es una dirección y una dirección es un entero. Pero un pointer no es un entero. C++ te insiste a usar un pointer como una dirección pero no como un número.
-
-double *p, v;
-p = &v: El valor de p puntea a la variable v.
-
-* Puedes asignar el valor de una variable pointer a otra variable pointer. Esto copia la dirección de un pointer a la otra variable pointer.
-
-* *p: Estamos diciendo que queremos la variable que el pointer esta punteando: *p1 = &v1. La dirección del pointer p1 almacena el valor guardado en la dirección de la variable v1.
-
-# Estructuras 
-Son un tipo simplificado de una **clase**. Es una colección de valores. En su interior almacena valores más pequeños que se llaman valores miembros.
-Un objeto es una variable que tiene funciones miembro y una clase es un tipo de dato cuyas variables son objetos.
-Las clases son un tipo de dato que describe 2 cosas:
-1. El tipo de valores que puede almacenar 
-2. Cuales son sus funciones miembro
-
-Algunas veces es útil tener una colección de diferente tipo de 
-datos y tratar la colección como un solo elemento.
-P. ej. Un certificado de banco tiene 3 piezas de datos asociadas: 
-1. El balance de la cuenta (*double*)
-2. La tasa de interes (*double*)
-3. El número de meses (*int*)
-
-struc CDAccount{
-    double balance;
-    double interestRate;
-    int meses;
-};
-Una vez que la estructura se ha definido se puede usar como cualquiera de los tipos de datos: *int, double, char*:
-
-CDAccount myAccount, yourAccount;
-
-Esta es una colección de 3 valores miembros: 2 double 1 int.
-Las variables más pequeñas se llaman **variables miembro** 
-Las variables miembro son especificadas dando: 
-
-**Nombre de la variable estructura.variableMiembro:**
-
-myaccount.balance
-myaccount.interestRate = 4.7;
-myaccount.balance = myaccountbalance + interest;
-
-Un ejemplo de una estructura: 
-
-![Ejemplo de una estructura](/images/structure_example.png)
-
-
-# CLASES
-
-Una **clase** es un tipo de dato cuyas variables sin objetos.
-Un objeto es una variable que tiene funciones miembro asi como la habilidad de sostener valores de datos.
-Una clase es un tipo de dato que describe que tipo de datos sus variables 
-almacenan y pueden tener y también cuales son sus funciones miembro.
-
-Una estructura se vuelve clase cuando se añaden funciones miembro.
-Los objetos de una clase tipo se definen de la misma forma que las variables de los tipos predefinidos.
-```
-class DayOfYear{
-public:
-    void output( );
-    int month;
-    int day;
-};
-
-int main(){
-    DayOfYear today, birthday;
-    
-    today.output();
-
-    return 0;
-}
-
-void DayOfYear::output( ){
-    cout << "month = " << month
-         << ", day = " << day << endl;
-}
-```
-
-En el programa se declaran dos objetos de tipo **DayOfYear**: 
-    DayOfYear today, birthday;
-La función miembro es llamada con el objeto today: 
-    today.output();
-
-Cuando se define una función miembro, la definición de la función debe 
-incluir el nombre de la clase porque pueden haber 2 o más clases que tengan 
-*funciones miembro con el mismo nombre*.
-
-```
-void DayOfYear::output()
-```
-El operador **::** se llama **scope resolution operator** y tiene un propósito similar al operador **dot** **.**.   
-Se usa con el nombre de la clase mientas que el operador dot se usa con objetos.
-
-Definición de una Member Function
-
-![Definición de una función miembro](/images/class_definition.png)
 
 # Funciones que regresan un valor
 
@@ -298,6 +159,14 @@ const double TAX_RATE = 0.05; //5 percent sales tax
 
  [Ejemplo de un código con constantes globales](/codes/areaCircle.cpp)
 
+* Una variable se vuelve variable constante cuando se declara al inicio del programa sin usar el modificador const.
+
+
+### Call-by Value formal parameters
+
+Formal parameters son variables que son locales a la definición de la función. Se pueden usar como variables locales que son declaradas en la definición de la función. 
+## Block Scope
+
 ## I/O Streams as 
 
 I/O se refiere a tomar datos desde el teclado o de un archivo y enviarlos a la pantalla o a un archivo.
@@ -317,6 +186,8 @@ ofStream outStream; // Declaración de una variable stream.
 Se usa el nombre de la variable stream para referirnos al archivo.
 
  [Revisar este código de ejemplo de escritura de archivos](/codes/InputOutput.cpp)
+ 
+## Tools for Stream I/O
 
 # Introducción a Clases y **Objetos**
 
@@ -349,4 +220,147 @@ if(inStream.fail()){
 }
 
 ```
-## Tools for Stream I/O
+
+
+## POINTERS
+
+Un **pointer** es la dirección en memoria de la variable.
+La memoria de la computadora esta dividida en locaciones de memoria (bytes). La dirección "pointing" a la variable. La dirección "points" a la variable porque identifica la variable diciendo donde esta la variable en lugar de dar el nombre de la variable.
+Una variable que guarda un pointer debe declararse como de tipo pointer.
+E.g: 
+
+* double *p;
+
+p es una variable de tipo pointer que puede almacenar un pointerque apunta a una variable de tipo doble.
+
+
+* Se usa el **operador referencia** (*&*) para determinar la dirección de una variable. Y puedes asignar la dirección de esa variable a un pointer. 
+
+E.g.: La vairable p1 es igual al pointer que puntea a la variable v1.
+
+* p1 = &v1;
+
+Un pointer es una dirección y una dirección es un entero. Pero un pointer no es un entero. C++ te insiste a usar un pointer como una dirección pero no como un número.
+
+double *p, v;
+p = &v: El valor de p puntea a la variable v.
+
+* Puedes asignar el valor de una variable pointer a otra variable pointer. Esto copia la dirección de un pointer a la otra variable pointer.
+
+* *p: Estamos diciendo que queremos la variable que el pointer esta punteando: *p1 = &v1. La dirección del pointer p1 almacena el valor guardado en la dirección de la variable v1.
+
+# Estructuras 
+Son un tipo simplificado de una **clase**. Es una colección de valores. En su interior almacena valores más pequeños que se llaman valores miembros.
+Un objeto es una variable que tiene funciones miembro y una clase es un tipo de dato cuyas variables son objetos.
+Las clases son un tipo de dato que describe 2 cosas:
+1. El tipo de valores que puede almacenar 
+2. Cuales son sus funciones miembro
+
+Algunas veces es útil tener una colección de diferente tipo de 
+datos y tratar la colección como un solo elemento.
+P. ej. Un certificado de banco tiene 3 piezas de datos asociadas: 
+1. El balance de la cuenta (*double*)
+2. La tasa de interes (*double*)
+3. El número de meses (*int*)
+
+struc CDAccount{
+    double balance;
+    double interestRate;
+    int meses;
+};
+Una vez que la estructura se ha definido se puede usar como cualquiera de los tipos de datos: *int, double, char*:
+
+CDAccount myAccount, yourAccount;
+
+Esta es una colección de 3 valores miembros: 2 double 1 int.
+Las variables más pequeñas se llaman **variables miembro** 
+Las variables miembro son especificadas dando: 
+
+**Nombre de la variable estructura.variableMiembro:**
+
+myaccount.balance
+myaccount.interestRate = 4.7;
+myaccount.balance = myaccountbalance + interest;
+
+Un ejemplo de una estructura: 
+
+![Ejemplo de una estructura](/images/structure_example.png)
+
+
+# CLASES
+
+Una **clase** es un tipo de dato cuyas variables sin objetos.
+Un objeto es una variable que tiene funciones miembro asi como la habilidad de sostener valores de datos.
+Una clase es un tipo de dato que describe que tipo de datos sus variables 
+almacenan y pueden tener y también cuales son sus funciones miembro.
+
+Una estructura se vuelve clase cuando se añaden funciones miembro.
+Los objetos de una clase tipo se definen de la misma forma que las variables de los tipos predefinidos.
+```
+class DayOfYear{
+public:
+    void output( );
+    int month;
+    int day;
+};
+
+int main(){
+    DayOfYear today, birthday;
+    
+    today.output();
+
+    return 0;
+}
+
+void DayOfYear::output( ){
+    cout << "month = " << month
+         << ", day = " << day << endl;
+}
+```
+
+En el programa se declaran dos objetos de tipo **DayOfYear**: 
+    DayOfYear today, birthday;
+La función miembro es llamada con el objeto today: 
+    today.output();
+
+Cuando se define una función miembro, la definición de la función debe 
+incluir el nombre de la clase porque pueden haber 2 o más clases que tengan 
+*funciones miembro con el mismo nombre*.
+
+```
+void DayOfYear::output()
+```
+El operador **::** se llama **scope resolution operator** y tiene un propósito similar al operador **dot** **.**.   
+Se usa con el nombre de la clase mientas que el operador dot se usa con objetos.
+
+Definición de una Member Function
+
+![Definición de una función miembro](/images/class_definition.png)
+
+
+
+## Vectores
+Se puede decir que es como un arreglo que puede crecer y encojer 
+en longitud mientras el programa esta corriendo. 
+Un arrglo no cambia su longitud.
+
+* Tienen una base del tipo de dato.
+* Almacenan una colección de valores del mismo tipo de dato.
+* Los elementos de un vector se indexan en 0: v[0]... v[n].
+* Se usa v[i] para cambiar el valor del elemento *ith*. Sin embargo, no se puede inicializar el elemento *ith* usando v[i]. Solo 
+se puede cambiar un elemento al que se le ha dado un valor antes.
+* Para añadir un nuevo elemento al vector se *the member function **push_back***
+* Se añaden elementos en la siguiente posición disponible (*push_back*).
+
+**vetor**<*int*> *Nombre_vector = {element[0], ..., element[n]}*;
+
+* Size of the vector: *vector.size()*
+
+Ejemplo:
+
+* vector<int> v(10); : Inicializa los primeros 10 elementos en 0
+* v.size(): Devuelve 10.
+* Podemos darle valor al elemento *ith* usando **v[i]**, para valores de 0 a 9: 
+* * for(unsigned int i = 0; i < v.size; i++){
+    v[i] = i;
+}
