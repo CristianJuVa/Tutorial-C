@@ -47,12 +47,7 @@ Cada tipo fundamental de dato corresponde a las facilidades del hardware ytiene 
 * auto b = true;
 auto d = 1.2;
 
-
-## Constantes pp42
-
-
-
-# Funciones que regresan un valor
+# Funciones (que regresan un valor)
 
 ## TOP-DOWN DESIGN
 
@@ -69,8 +64,8 @@ la función seguida por los argumentos (separados por comas) dentro de parentesi
 
 Puedes definir tus funciones en el mismo archivo que main o en uno 
 diferente. Las funciones se dan en 2 partes. 
-1. Function declaration (function prototype): describe como es llamada la función.
-2. Function definition: describe como la función opera el valor que devuelve. Es el código de un código pequeño. 
+1. **Function declaration (function prototype):** describe como es llamada la función.
+2. **Function definition:** describe como la función opera el valor que devuelve. Es el código de un código pequeño. 
 El **return statement** consiste de la palabra clave *return* seguida por una expresión
 
 ```
@@ -97,7 +92,7 @@ double totalCost(int numberPar, double pricePar){
 
 ```
 
-## Procedural Abstraction
+### Procedural Abstraction
 Escribir y usar funciones como si fueran cajas negras es un proceso llamado **procedural 
 abstraction**. En C++ se le llama *functional abstraction*. 
 Si usas el principio de Procedural Abstraccion significa que el programador que use 
