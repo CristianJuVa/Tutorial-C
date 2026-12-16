@@ -184,6 +184,77 @@ Se usa el nombre de la variable stream para referirnos al archivo.
  
 ## Tools for Stream I/O
 
+# Arrays
+
+Un arreglo se comporta como una lusta de variables con un mecanismo uniforme de nombramiento que puede ser declarada en una sola línea de código.
+
+
+```
+int score[5];   <----- Declara 5 variables de tipo int.
+     score[0] score[1] score[2] score[3] score[4]
+```
+Se crean **elementos del arreglo (variables indexadas)**.
+En C++ los index comienzan en 0. Cuando se declara un array, 
+el tamaño se da en los corchetes [].
+* The for loop is ideal for array manpulations.
+* The indexes of an array always start with 0 and end with the integer that is one less than the size of the array.
+
+### Arrays in memory
+
+La memoria de una computadora consiste de una lista de locaciones numeradas llamadas **bytes[^1]**. El número de un byte es 
+conocido como su dirección. Una variable es implementada como una porción de memoria que consiste de varios números consecutivos de bytes. El número de bytes de la variable se determina por el tipo de variable.
+* Una variable en memoria se describe por 2 piezas de información: 
+    + Dirección en memoria (dada la dirección del 1er byte para esa variable)
+    + El tipo de la variable que dice cuantos bytes de memoria requiere la variable.
+
+Las locaciones de los elementos (index) de una variable son emplazados uno despues del otro en la memoria. E.g:
+
+```
+int a[6]
+```
+Al declarar este arreglo la computadora reserva suficiente memoria para almacenar 6 variables de tipo *int* y pone una variabla despues de la otra. La computadora recuerda la dirección de la variable indexada a[0], pero no las direcciones de cualquier otra variable. Lo que hace es que apartir de la dirección de a[0] (que es un número) añade el número de bytes necesarios para almacenar 3 variables de tipo *int* al número de la dirección a[0].
+
+[^1]: Un byte consiste de 8 bits.
+
+![Almacenamiento de un arreglo en la memoria](/images/array_memory.png)
+
+### Declaring and Referencing Arrays
+
+
+## Arrays in functions
+
+## Programing with Arrays
+
+## Multidimensional Arrays
+
+
+# Vectores
+Se puede decir que es como un arreglo que puede crecer y encojer 
+en longitud mientras el programa esta corriendo. 
+Un arrglo no cambia su longitud.
+
+* Tienen una base del tipo de dato.
+* Almacenan una colección de valores del mismo tipo de dato.
+* Los elementos de un vector se indexan en 0: v[0]... v[n].
+* Se usa v[i] para cambiar el valor del elemento *ith*. Sin embargo, no se puede inicializar el elemento *ith* usando v[i]. Solo 
+se puede cambiar un elemento al que se le ha dado un valor antes.
+* Para añadir un nuevo elemento al vector se *the member function **push_back***
+* Se añaden elementos en la siguiente posición disponible (*push_back*).
+
+**vetor**<*int*> *Nombre_vector = {element[0], ..., element[n]}*;
+
+* Size of the vector: *vector.size()*
+
+Ejemplo:
+
+* vector<int> v(10); : Inicializa los primeros 10 elementos en 0
+* v.size(): Devuelve 10.
+* Podemos darle valor al elemento *ith* usando **v[i]**, para valores de 0 a 9: 
+* * for(unsigned int i = 0; i < v.size; i++){
+    v[i] = i;
+}
+
+
 # Introducción a Clases y **Objetos**
 
 Un **objeto** es una variable que tiene funciones y datos asociados a él. 
@@ -334,28 +405,3 @@ Definición de una Member Function
 
 
 
-## Vectores
-Se puede decir que es como un arreglo que puede crecer y encojer 
-en longitud mientras el programa esta corriendo. 
-Un arrglo no cambia su longitud.
-
-* Tienen una base del tipo de dato.
-* Almacenan una colección de valores del mismo tipo de dato.
-* Los elementos de un vector se indexan en 0: v[0]... v[n].
-* Se usa v[i] para cambiar el valor del elemento *ith*. Sin embargo, no se puede inicializar el elemento *ith* usando v[i]. Solo 
-se puede cambiar un elemento al que se le ha dado un valor antes.
-* Para añadir un nuevo elemento al vector se *the member function **push_back***
-* Se añaden elementos en la siguiente posición disponible (*push_back*).
-
-**vetor**<*int*> *Nombre_vector = {element[0], ..., element[n]}*;
-
-* Size of the vector: *vector.size()*
-
-Ejemplo:
-
-* vector<int> v(10); : Inicializa los primeros 10 elementos en 0
-* v.size(): Devuelve 10.
-* Podemos darle valor al elemento *ith* usando **v[i]**, para valores de 0 a 9: 
-* * for(unsigned int i = 0; i < v.size; i++){
-    v[i] = i;
-}
