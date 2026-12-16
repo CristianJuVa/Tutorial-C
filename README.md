@@ -1,9 +1,9 @@
- Básico
+# Básico
 
 C++ es un lenguaje compilado. Por lo que para que un programa funcione su texto debe ser procesado por un compilador que genera un **archivo objeto**. Un programa de C++ consiste de muchos archivos fuente (**source files**).
 *Imagen*
 
-## Hello, World!
+Hello, World!
 
 **int main(){}:**
 Define una función llamada main que no toma argumentos y no hace nada.
@@ -47,25 +47,21 @@ Cada tipo fundamental de dato corresponde a las facilidades del hardware ytiene 
 * auto b = true;
 auto d = 1.2;
 
-
-## Constantes pp42
-
-
+## Constantes 
 
 # Funciones que regresan un valor
 
-## TOP-DOWN DESIGN
+### TOP-DOWN DESIGN
 
 Usando este método diseñas un programa al separar la tarea del programa 
 en subtareas y resolviendo cada subtarea (mediante un sub-algoritmo).
 En otros programas estas subpartes se llaman *subprograms, prodecimientos o métodos. En C++ se llaman **funciones**.
 
-### Función Call
+#### Función Call
 Una llamada de una función es una expresión que consiste del nombre de 
 la función seguida por los argumentos (separados por comas) dentro de parentesis.
 
-### Programando definición de funciones
-
+#### Programando definición de funciones
 
 Puedes definir tus funciones en el mismo archivo que main o en uno 
 diferente. Las funciones se dan en 2 partes. 
@@ -97,7 +93,7 @@ double totalCost(int numberPar, double pricePar){
 
 ```
 
-## Procedural Abstraction
+### Procedural Abstraction
 Escribir y usar funciones como si fueran cajas negras es un proceso llamado **procedural 
 abstraction**. En C++ se le llama *functional abstraction*. 
 Si usas el principio de Procedural Abstraccion significa que el programador que use 
@@ -138,7 +134,7 @@ int main(){
 }
 
 double estTotal(){
-    double averagePea; <------- averagePea es una variable local a la f                            unción estTota estTotal
+    double averagePea; <------- averagePea es una variable local a la función estTota estTotal
 }
 ```
 
@@ -167,7 +163,8 @@ const double TAX_RATE = 0.05; //5 percent sales tax
 Formal parameters son variables que son locales a la definición de la función. Se pueden usar como variables locales que son declaradas en la definición de la función. 
 ## Block Scope
 
-## I/O Streams as 
+
+# I/O Streams as 
 
 I/O se refiere a tomar datos desde el teclado o de un archivo y enviarlos a la pantalla o a un archivo.
 
@@ -188,6 +185,33 @@ Se usa el nombre de la variable stream para referirnos al archivo.
  [Revisar este código de ejemplo de escritura de archivos](/codes/InputOutput.cpp)
  
 ## Tools for Stream I/O
+
+# Vectores
+Se puede decir que es como un arreglo que puede crecer y encojer 
+en longitud mientras el programa esta corriendo. 
+Un arrglo no cambia su longitud.
+
+* Tienen una base del tipo de dato.
+* Almacenan una colección de valores del mismo tipo de dato.
+* Los elementos de un vector se indexan en 0: v[0]... v[n].
+* Se usa v[i] para cambiar el valor del elemento *ith*. Sin embargo, no se puede inicializar el elemento *ith* usando v[i]. Solo 
+se puede cambiar un elemento al que se le ha dado un valor antes.
+* Para añadir un nuevo elemento al vector se *the member function **push_back***
+* Se añaden elementos en la siguiente posición disponible (*push_back*).
+
+**vetor**<*int*> *Nombre_vector = {element[0], ..., element[n]}*;
+
+* Size of the vector: *vector.size()*
+
+Ejemplo:
+
+* vector<int> v(10); : Inicializa los primeros 10 elementos en 0
+* v.size(): Devuelve 10.
+* Podemos darle valor al elemento *ith* usando **v[i]**, para valores de 0 a 9: 
+* * for(unsigned int i = 0; i < v.size; i++){
+    v[i] = i;
+}
+
 
 # Introducción a Clases y **Objetos**
 
@@ -336,31 +360,3 @@ Se usa con el nombre de la clase mientas que el operador dot se usa con objetos.
 Definición de una Member Function
 
 ![Definición de una función miembro](/images/class_definition.png)
-
-
-
-## Vectores
-Se puede decir que es como un arreglo que puede crecer y encojer 
-en longitud mientras el programa esta corriendo. 
-Un arrglo no cambia su longitud.
-
-* Tienen una base del tipo de dato.
-* Almacenan una colección de valores del mismo tipo de dato.
-* Los elementos de un vector se indexan en 0: v[0]... v[n].
-* Se usa v[i] para cambiar el valor del elemento *ith*. Sin embargo, no se puede inicializar el elemento *ith* usando v[i]. Solo 
-se puede cambiar un elemento al que se le ha dado un valor antes.
-* Para añadir un nuevo elemento al vector se *the member function **push_back***
-* Se añaden elementos en la siguiente posición disponible (*push_back*).
-
-**vetor**<*int*> *Nombre_vector = {element[0], ..., element[n]}*;
-
-* Size of the vector: *vector.size()*
-
-Ejemplo:
-
-* vector<int> v(10); : Inicializa los primeros 10 elementos en 0
-* v.size(): Devuelve 10.
-* Podemos darle valor al elemento *ith* usando **v[i]**, para valores de 0 a 9: 
-* * for(unsigned int i = 0; i < v.size; i++){
-    v[i] = i;
-}
