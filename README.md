@@ -162,6 +162,33 @@ const double TAX_RATE = 0.05; //5 percent sales tax
 Formal parameters son variables que son locales a la definición de la función. Se pueden usar como variables locales que son declaradas en la definición de la función. 
 ## Block Scope
 
+### Overloading function names
+C++ permite dar 2 o más definiciones distintas al mismo nombre de la función, o sea que puedes reusar nombres de una función que tienen un compartamiento intituivo similar. Por ejemplo:
+1. Función que determina el valor máximo de 3 números.
+2. Función que determina el varlo máxim de 4 números.
+3. Función que determina el máximo de 6 números.
+
+Esto se conoce como **overloading (sobrecargar) el nombre de la función**
+
+
+
+# 5.0 Funtions for All Subtask
+## void Functions
+Una función que no regresa un valor se llama **void function**.
+ 
+```
+void showResults(double fDegrees){
+    cout.setf(ios::fixed);
+    cout.precision(3);
+
+    cout << fDegress;
+
+    return;
+}
+```
+### Call-by-reference in Detail
+
+
 ## I/O Streams as 
 
 I/O se refiere a tomar datos desde el teclado o de un archivo y enviarlos a la pantalla o a un archivo.
@@ -218,15 +245,88 @@ Al declarar este arreglo la computadora reserva suficiente memoria para almacena
 
 ![Almacenamiento de un arreglo en la memoria](/images/array_memory.png)
 
-### Declaring and Referencing Arrays
-
-
 ## Arrays in functions
+Una función puede tener como parámetro formal un arreglo enteroasi que cuando es llamada esta función, el argumento que es **plugged** es el arreglo entero.
+* Este nuevo tipo de parametro formal se llama **array parameter***.
 
-## Programing with Arrays
+E.g:
+
+[Función con un array como parámetro](/codes/arrayParameter.cpp)
+
+## Programming with Arrays
+
+### Partially Filled Arrays
+
+A veces se usan arreglos sin que se conozca el tamaño que se necesitaráy una forma de lidiar es usar el tamaño más grande del que se cree que necesitará el programa.
+
+[Ver código ejemplo de Partially Filled Array](/codes/partialArray.cpp)
+
+Un array tiene 3 partes:
+1. The address (locación en memoria) del 1st index variable. 
+2. La base del tipo de dato.
+3. El tamaño del array (número de variables index).
+Cuando un arreglo se usa como un argumento de una función, solo la primera parte se le da a la función.
+
+### Const parametro
+Un parametro del arreglo que es modificado con **cons** se llama **constant array parameter**. Le dice al compilador que un arreglo no debe ser cambiado por la función.
+
+```
+void showTheWorld(const int a[], size);
+```
+
+## Searching an Array
+### Sequential search algorithm
+El algoritmo de búsqueda secuencial es el algoritmo más sencillo que puedas imaginar. El programa revisa en los elementos del arreglo en el orden del primer al último elemento para ver si el valor objetivo es igual a uno de los elementos del arreglo.
+
+La función search regresa el index con la posición del valor en el arreglo. Si el valor no se encuentra regresa -1.
+[Sequential search algorithm](/codes/search.cpp)
+
+
 
 ## Multidimensional Arrays
+Un arreglo de arreglos. Array de arrays.
+La siguiente declaración es un arreglo 2D. El primer index va de 0-29 y el segundo de 0-99.
+    
+    ```
+    char page[30][100];
+    int matrix[2][3];
+    ```
+Las variables de este arreglo tienen 2 index: page[0][0], page[15][32].
+page[row][column].
 
+Al declarar un array de arrays se deja sin la dimensión 1 pero se da un int con el valor de la dimensión 1. Mientras que la dimensión 2, o superior, siempre se asigna.
+```
+void getPage(char p[][100], int sizeDimension1);
+```
+[Ejemplo de array 2D](/codes/array2D.cpp)
+
+# STRINGS
+Una forma de representar un string es como un arreglo de base **char**. 
+Si el string es *"Hello"*, entonces esta representado como un arreglo de 6 caracteres + el caracter **'\0' (null character)**, que sirve como una marca de finalización.
+Un string almacenado de esta forma y termina con '\0' se denomina **C string**. Este caracter marca el final de un C string.
+* Entonces un **C-string variable** es solo un *arreglo de caractéres*.
+
+```
+char s[10];
+Hi Mom!
+```
+
+* Es capaz de almacenar un string con 9 o menos caracteres. 9 letras + el 
+caracter null '\0' para marcar el final del string.
+* El tamaño máximo de un string es 1 - size del arreglo, ya que '\0' ocupa un espacio.
+
+![Ejemplo de almacenamiento de un string como arreglo](/images/string.PNG)
+
+Un c-string finaliza con el caracter '\0' por lo que hay que tener cuidado de no manipularlo de una manera no deseada.
+
+```
+while ( (ourString[index != '\0']) (index < SIZE))
+```
+No se puedes asignar un valor a una variable de tipo C-string, solo se hace en la inicialización (ilegal en una declaración).
+
+
+
+##
 
 # Vectores
 Se puede decir que es como un arreglo que puede crecer y encojer 
@@ -402,6 +502,4 @@ Se usa con el nombre de la clase mientas que el operador dot se usa con objetos.
 Definición de una Member Function
 
 ![Definición de una función miembro](/images/class_definition.png)
-
-
 
