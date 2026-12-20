@@ -1,9 +1,9 @@
- Básico
+# Básico
 
 C++ es un lenguaje compilado. Por lo que para que un programa funcione su texto debe ser procesado por un compilador que genera un **archivo objeto**. Un programa de C++ consiste de muchos archivos fuente (**source files**).
 *Imagen*
 
-## Hello, World!
+Hello, World!
 
 **int main(){}:**
 Define una función llamada main que no toma argumentos y no hace nada.
@@ -49,18 +49,17 @@ auto d = 1.2;
 
 # Funciones (que regresan un valor)
 
-## TOP-DOWN DESIGN
+### TOP-DOWN DESIGN
 
 Usando este método diseñas un programa al separar la tarea del programa 
 en subtareas y resolviendo cada subtarea (mediante un sub-algoritmo).
 En otros programas estas subpartes se llaman *subprograms, prodecimientos o métodos. En C++ se llaman **funciones**.
 
-### Función Call
+#### Función Call
 Una llamada de una función es una expresión que consiste del nombre de 
 la función seguida por los argumentos (separados por comas) dentro de parentesis.
 
-### Programando definición de funciones
-
+#### Programando definición de funciones
 
 Puedes definir tus funciones en el mismo archivo que main o en uno 
 diferente. Las funciones se dan en 2 partes. 
@@ -133,7 +132,7 @@ int main(){
 }
 
 double estTotal(){
-    double averagePea; <------- averagePea es una variable local a la f                            unción estTota estTotal
+    double averagePea; <------- averagePea es una variable local a la función estTota estTotal
 }
 ```
 
@@ -162,6 +161,7 @@ const double TAX_RATE = 0.05; //5 percent sales tax
 Formal parameters son variables que son locales a la definición de la función. Se pueden usar como variables locales que son declaradas en la definición de la función. 
 ## Block Scope
 
+<<<<<<< HEAD
 ### Overloading function names
 C++ permite dar 2 o más definiciones distintas al mismo nombre de la función, o sea que puedes reusar nombres de una función que tienen un compartamiento intituivo similar. Por ejemplo:
 1. Función que determina el valor máximo de 3 números.
@@ -190,6 +190,10 @@ void showResults(double fDegrees){
 
 
 ## I/O Streams as 
+=======
+
+# I/O Streams as 
+>>>>>>> edf8df225f127a31f4f325108c1e42e6ae60ca1e
 
 I/O se refiere a tomar datos desde el teclado o de un archivo y enviarlos a la pantalla o a un archivo.
 
