@@ -17,6 +17,9 @@ int search(const int a[], int numberUsed, int target);
 //provided ther is such an index; otherwise, returns -1
 
 int main() {
+	int arr[DECLARED_SIZE], listSize, target;
+
+	fillArray(arr, DECLARED_SIZE, listSize); //
 	
 	return 0;
 }
@@ -42,3 +45,11 @@ int search(const int a[], int numberUsed, int target){
 	
 }
 
+void fillArray(int a[], int size, int& numberUsed){
+	cout << "Ingresa " << size << " valores no negativos.\n"
+	     << "Marca el final de la lista con un valor negativo.\n";
+
+	int next, index = 0;
+	cin >> index;
+
+}

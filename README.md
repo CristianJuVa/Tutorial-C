@@ -158,10 +158,26 @@ const double TAX_RATE = 0.05; //5 percent sales tax
 
 ### Call-by Value formal parameters
 
-Formal parameters son variables que son locales a la definición de la función. Se pueden usar como variables locales que son declaradas en la definición de la función. 
+
+* Las variables son implementadas como posiciones en la memoria. El compilador asigna una posición en la memoria a cada variable. 
+
+![Descripción de alojamiento de variables como posiciones en la memoria](/images/variablesMemory.png)
+
+Cuando se hace la llamada de la función, a la función no se le dan los valores almacenados en las variables. En su lugar se le dan las posiciones de la memoria asociadas a ese nombre de variable:
+
+
+
+### Using procedural abstraction
+### Funciones que llaman funciones
+El cuerpo de una función puede contener una llamada a otra función.
+### Precondition and postcondition
+
+## Testing and debugging functions
+
+
+
 ## Block Scope
 
-<<<<<<< HEAD
 ### Overloading function names
 C++ permite dar 2 o más definiciones distintas al mismo nombre de la función, o sea que puedes reusar nombres de una función que tienen un compartamiento intituivo similar. Por ejemplo:
 1. Función que determina el valor máximo de 3 números.
@@ -169,7 +185,6 @@ C++ permite dar 2 o más definiciones distintas al mismo nombre de la función, 
 3. Función que determina el máximo de 6 números.
 
 Esto se conoce como **overloading (sobrecargar) el nombre de la función**
-
 
 
 # 5.0 Funtions for All Subtask
@@ -187,13 +202,94 @@ void showResults(double fDegrees){
 }
 ```
 ### Call-by-reference in Detail
+Con un parámetro formal **call-by-reference** el argumento correspondiente de la función llamada debe ser una variable y esta es sustituida  por el 
+parámetro formal. Es como si la variable argumento fuese copiada en el cuerpo de la definición de la función. 
+
+* Se le indica al compilador que es una llamada por referencia con el marcador **&** al final del tipo de dato.
+* Es decir, call-by-reference toma el valor del keyboard (hasta ahora).
+
+```
+void getInput(double & fvariable)
+```
+Esta función tiene un parámtero formal, fvariable, que es un parámetro call-by-reference.
+
+[código de ejemplo con Call-by-Reference Parameters](/codes/callReference.cpp)
+
+Una función puede tener una o más variables como argumentos y debería cambiar los valores de estos argumentos. 
+Con el mecanismo de 
+
+Formal parameters son variables que son locales a la definición de la función. Se pueden usar como variables locales que son declaradas en la definición de la función. 
+
+Con el mecanismo de llamada por referencia el argumento correspondiente de la función debe ser una variable y este argumento se sustituye por el parámetro formal.
+* Es como si el argumento de la variable fuera literalmente copiado en el cuerpo de la definición de la función en lugar del parámetro formal.
+
+
+```
+getNumbers(firstNum, secondNum);
+1010 <-----
+1012 <-----
+```
+
+
+![Ejemplo de asignación de posiciones a 2 variables](/images/variablesMemory2.png)
+
+### Anatomia de Funtion Call: Using Call-by-Reference
+
+0. Asume que las variables firsNum y secondNum tienen las posiciones en memoria:
+firstNum -----> 1010
+secondNum ----> 1012
+
+1. La llamada de la función ejecuta:
+getNumbers(firstNum, secondNum);
+
+2. A la función se le dice que use las direcciones de memoria de las variables firtsNum y secondNum para plazar los parámetros formales input1 e input2, respectuvamente.
+```
+void getNumbers(int& <la variable en la posición 1010>);
+```
+
+### Mixed lista de parámteros
+* Llamada por referencia usa el **&** simbolo.
+* Llamada por valor no usa **&** en el parámetro formal.
+Es posible mezclar parámetros de llamada en la misma declaración de una función:
+
+```
+void goodStuff(int& par1, int par2, double& par3);
+```
+
+Ejemplo para explicar las diferencias:
+
+
+```
+void doStuff(int par1Value, int& par2Ref);
+
+int main(){
+    int n1, n2;
+    n1 = 1;
+    n2 = 2;
+
+    doStuff(n1, n2); //Ignora el valor de n1 = 1 y le da el valor                 // 111. n1 no sufre ningun cambio
+                     // la variable n2 es sustituida por el parámetro formal par2Ref = 222. 
+    return 0;
+}
+
+void doStuff(int par1Value, int& par2Ref){
+    par1Value = 111;
+    par2Ref   = 222;  
+}
+```
+
+Una llamada por valor es una variable local. Entonces parValue se inicializará con el valor 1 de la función definición. Mientras que el segundo valor se hace par2Ref = 222. Que es lo mismo que si se hiciera n2 = 22.
+
+* La llamada por parámtero de referencia permite cambiar el valor de una variable.
+* La llamada por valor es una variable local, es decir que no tiene esfecto fuera del cuerpo de la función.
+
+### Precondition and postcondition
 
 
 ## I/O Streams as 
 =======
 
 # I/O Streams as 
->>>>>>> edf8df225f127a31f4f325108c1e42e6ae60ca1e
 
 I/O se refiere a tomar datos desde el teclado o de un archivo y enviarlos a la pantalla o a un archivo.
 
@@ -319,7 +415,7 @@ Hi Mom!
 caracter null '\0' para marcar el final del string.
 * El tamaño máximo de un string es 1 - size del arreglo, ya que '\0' ocupa un espacio.
 
-![Ejemplo de almacenamiento de un string como arreglo](/images/string.PNG)
+![Ejemplo de almacenamiento de un string como arreglo](/images/string.png)
 
 Un c-string finaliza con el caracter '\0' por lo que hay que tener cuidado de no manipularlo de una manera no deseada.
 
